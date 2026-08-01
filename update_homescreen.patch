@@ -1,0 +1,26 @@
+--- app/src/main/java/com/example/ui/screens/HomeScreen.kt
++++ app/src/main/java/com/example/ui/screens/HomeScreen.kt
+@@ -95,6 +95,11 @@
+         var isRefreshing by remember { mutableStateOf(false) }
+         val coroutineScope = rememberCoroutineScope()
+         
++        var isLoading by remember { mutableStateOf(true) }
++        LaunchedEffect(Unit) {
++            delay(1200)
++            isLoading = false
++        }
++        
+         val onRefresh: () -> Unit = {
+             isRefreshing = true
+             coroutineScope.launch {
+@@ -107,6 +112,12 @@
+             onRefresh = onRefresh,
+             modifier = Modifier.padding(innerPadding).fillMaxSize()
+         ) {
++            if (isLoading) {
++                HomeSkeletonLoader()
++            } else {
+             androidx.compose.foundation.lazy.LazyColumn(
+                 modifier = Modifier.fillMaxSize(),
+                 contentPadding = PaddingValues(bottom = 24.dp)
+             ) {

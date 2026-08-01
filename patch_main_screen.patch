@@ -1,0 +1,21 @@
+--- app/src/main/java/com/example/ui/screens/MainScreen.kt
++++ app/src/main/java/com/example/ui/screens/MainScreen.kt
+@@ -52,7 +52,8 @@
+     onNavigateToOrderDetails: (String) -> Unit = {},
+     onNavigateToTracking: (String) -> Unit = {},
+     onNavigateToCoupons: () -> Unit = {},
+-    onNavigateToLogin: () -> Unit = {}
++    onNavigateToLogin: () -> Unit = {},
++    onNavigateToWallet: () -> Unit = {}
+ ) {
+     var selectedItem by remember { mutableIntStateOf(startTab) }
+     var selectedCategoryFromHome by remember { mutableStateOf<String?>(null) }
+@@ -108,7 +109,7 @@
+                 1 -> CategoryScreen(modifier = Modifier.padding(bottom = innerPadding.calculateBottomPadding()).statusBarsPadding(), initialCategory = selectedCategoryFromHome)
+                 2 -> CartScreen(modifier = Modifier.padding(bottom = innerPadding.calculateBottomPadding()).statusBarsPadding(), onNavigateToSearch = onNavigateToSearch, onNavigateToCheckout = onNavigateToCheckout)
+                 3 -> OrdersScreen(modifier = Modifier.padding(bottom = innerPadding.calculateBottomPadding()).statusBarsPadding(), onNavigateToOrderDetails = onNavigateToOrderDetails, onNavigateToTracking = onNavigateToTracking)
+-                4 -> ProfileScreen(modifier = Modifier.padding(bottom = innerPadding.calculateBottomPadding()).statusBarsPadding(), onNavigateToCoupons = onNavigateToCoupons, onNavigateToLogin = onNavigateToLogin)
++                4 -> ProfileScreen(modifier = Modifier.padding(bottom = innerPadding.calculateBottomPadding()).statusBarsPadding(), onNavigateToCoupons = onNavigateToCoupons, onNavigateToLogin = onNavigateToLogin, onNavigateToWallet = onNavigateToWallet)
+                 }
+             }
+         }

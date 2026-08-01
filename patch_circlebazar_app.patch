@@ -1,0 +1,22 @@
+--- app/src/main/java/com/example/ui/screens/CircleBazarApp.kt
++++ app/src/main/java/com/example/ui/screens/CircleBazarApp.kt
+@@ -66,7 +66,8 @@
+                             navController.navigate("tracking/$encodedId")
+                         },
+                         onNavigateToCoupons = { navController.navigate("coupons_screen") },
+-                        onNavigateToLogin = { navController.navigate("login") }
++                        onNavigateToLogin = { navController.navigate("login") },
++                        onNavigateToWallet = { navController.navigate("wallet") }
+                     )
+                 }
+                 composable("checkout") {
+@@ -114,6 +115,9 @@
+                 composable("notifications") {
+                     NotificationScreen(onNavigateBack = { navController.popBackStack() })
+                 }
++                composable("wallet") {
++                    WalletScreen(onNavigateBack = { navController.popBackStack() })
++                }
+                 composable("login") {
+                     LoginScreen(
+                         onNavigateBack = { navController.popBackStack() },

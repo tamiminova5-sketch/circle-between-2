@@ -1,0 +1,30 @@
+--- app/src/main/java/com/example/ui/screens/MainScreen.kt
++++ app/src/main/java/com/example/ui/screens/MainScreen.kt
+@@ -77,8 +77,9 @@
+                 }
+             }
+         ) { innerPadding ->
+-            when (selectedItem) {
+-                0 -> HomeScreen(
++            Crossfade(targetState = selectedItem, label = "BottomNav") { targetTab ->
++                when (targetTab) {
++                    0 -> HomeScreen(
+                     modifier = Modifier.padding(bottom = innerPadding.calculateBottomPadding()), 
+                     unreadNotificationCount = unreadNotificationCount,
+                     onNavigateToSearch = onNavigateToSearch, 
+@@ -90,10 +91,12 @@
+                     onNavigateToVoiceSearch = onNavigateToVoiceSearch,
+                     onNavigateToRecommendation = onNavigateToRecommendation
+                 )
+-                1 -> CategoryScreen(modifier = Modifier.padding(bottom = innerPadding.calculateBottomPadding()).statusBarsPadding(), initialCategory = selectedCategoryFromHome)
+-                2 -> CartScreen(modifier = Modifier.padding(bottom = innerPadding.calculateBottomPadding()).statusBarsPadding())
+-                3 -> OrdersScreen(modifier = Modifier.padding(bottom = innerPadding.calculateBottomPadding()).statusBarsPadding())
+-                4 -> ProfileScreen(modifier = Modifier.padding(bottom = innerPadding.calculateBottomPadding()).statusBarsPadding())
++                    1 -> CategoryScreen(modifier = Modifier.padding(bottom = innerPadding.calculateBottomPadding()).statusBarsPadding(), initialCategory = selectedCategoryFromHome)
++                    2 -> CartScreen(modifier = Modifier.padding(bottom = innerPadding.calculateBottomPadding()).statusBarsPadding())
++                    3 -> OrdersScreen(modifier = Modifier.padding(bottom = innerPadding.calculateBottomPadding()).statusBarsPadding())
++                    4 -> ProfileScreen(modifier = Modifier.padding(bottom = innerPadding.calculateBottomPadding()).statusBarsPadding())
++                }
+             }
+         }
+ }
